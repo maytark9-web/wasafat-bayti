@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#c1502e">
 <meta name="description" content="وصفات بيتي: أكل بيتي من المطابخ الشامية والخليجية والعراقية والمصرية والمغاربية، بمقادير واضحة وخطوات مرقّمة.">
 <title>وصفات بيتي — أكل بيتي من كل مطبخ</title>
@@ -284,8 +286,12 @@ button { font: inherit; color: inherit; }
   background: transparent;
   padding: 12px 10px;
   font: inherit;
-  font-size: 15.5px;
+  /* 16px مش 15.5 — أقل من كده سفاري الآيفون بيعمل زوم لوحده لما تدوس في الخانة */
+  font-size: 16px;
   color: var(--ink);
+  /* النص بيتكتب في اتجاهه الطبيعي، عربي أو إنجليزي، من غير ما يتقلب */
+  unicode-bidi: plaintext;
+  text-align: start;
 }
 .search input::placeholder { color: #a4907e; }
 .search input:focus { outline: none; }
@@ -1148,7 +1154,13 @@ window.RECIPES_DATA = [{"id":"foul-medames","name":"فول مدمس","cuisine":"
       .replace(/ة/g, 'ه')
       .replace(/ؤ/g, 'و')
       .replace(/ئ/g, 'ي')
+      // أرقام عربية (٠١٢) وفارسية (۰۱۲) بتتكتب في البحث زي الأرقام الإنجليزي
+      .replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (d) {
+        var c = d.charCodeAt(0);
+        return String(c >= 0x06F0 ? c - 0x06F0 : c - 0x0660);
+      })
       .toLowerCase()
+      .replace(/\s+/g, ' ')
       .trim();
   }
 
@@ -1504,8 +1516,12 @@ window.RECIPES_DATA = [{"id":"foul-medames","name":"فول مدمس","cuisine":"
 
   function matches(r, q) {
     if (!q) return true;
-    var hay = r.name + ' ' + r.cuisine + ' ' + r.ingredients.join(' ');
-    return norm(hay).indexOf(q) !== -1;
+    var hay = norm(r.name + ' ' + r.cuisine + ' ' + r.category + ' ' + r.ingredients.join(' '));
+    var parts = q.split(' ');
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i] && hay.indexOf(parts[i]) === -1) return false;
+    }
+    return true;
   }
 
   function visible() {
@@ -1684,7 +1700,7 @@ window.RECIPES_DATA = [{"id":"foul-medames","name":"فول مدمس","cuisine":"
           '<p class="lead">وصفات من المطابخ الشامية والخليجية والعراقية والمصرية والمغاربية، مكتوبة بالتفصيل اللي بيفرق: المقادير، الخطوات، والوقت.</p>' +
           '<div class="search" role="search">' +
             '<span class="search-icon">' + I.search + '</span>' +
-            '<input id="q" type="search" inputmode="search" autocomplete="off" placeholder="دوّري باسم الوصفة أو المكوّن أو المطبخ…" ' +
+            '<input id="q" type="search" inputmode="search" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="دوّري باسم الوصفة أو المكوّن أو المطبخ…" ' +
               'aria-label="ابحثي في الوصفات" value="' + esc(state.q) + '">' +
             '<button class="clear-btn" type="button" id="clear-q" ' + (state.q ? '' : 'hidden') + ' aria-label="مسح البحث">' + I.close + '</button>' +
             '<button class="go" type="button" id="go-q">ابحثي</button>' +
@@ -1703,7 +1719,7 @@ window.RECIPES_DATA = [{"id":"foul-medames","name":"فول مدمس","cuisine":"
         '<section class="section">' +
           '<div class="section-head">' +
             '<h2>' + esc(filterLabel()) + '</h2>' +
-            '<span class="result-count">' + ar(list.length) + ' وصفة</span>' +
+            '<span class="result-count" aria-live="polite">' + ar(list.length) + ' وصفة</span>' +
           '</div>' +
           grid +
         '</section>' +
@@ -1866,7 +1882,7 @@ window.RECIPES_DATA = [{"id":"foul-medames","name":"فول مدمس","cuisine":"
     if (state.onlySaved) rerenderGrid();
   }
 
-  function rerenderGrid() {
+  function rerenderGrid(skipChips) {
     var host = document.getElementById('main');
     if (!host) return;
     var sec = host.querySelector('.section');
@@ -1902,7 +1918,7 @@ window.RECIPES_DATA = [{"id":"foul-medames","name":"فول مدمس","cuisine":"
     }
     wireCards();
     wirePhotos();
-    syncChips();
+    if (!skipChips) syncChips();
   }
 
   function syncChips() {
@@ -2021,24 +2037,24 @@ window.RECIPES_DATA = [{"id":"foul-medames","name":"فول مدمس","cuisine":"
         var c = document.getElementById('clear-q');
         if (c) { if (q.value) c.removeAttribute('hidden'); else c.setAttribute('hidden', ''); }
         clearTimeout(t);
-        t = setTimeout(rerenderGrid, 120);
+        t = setTimeout(function () { rerenderGrid(true); }, 120);
       });
       q.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { q.value = ''; state.q = ''; rerenderGrid(); }
+        if (e.key === 'Escape') { q.value = ''; state.q = ''; rerenderGrid(true); }
       });
     }
 
     var clearQ = document.getElementById('clear-q');
     if (clearQ) clearQ.addEventListener('click', function () {
       var inp = document.getElementById('q');
-      inp.value = ''; state.q = ''; clearQ.setAttribute('hidden', ''); rerenderGrid(); inp.focus();
+      inp.value = ''; state.q = ''; clearQ.setAttribute('hidden', ''); rerenderGrid(true); inp.focus();
     });
 
     var goQ = document.getElementById('go-q');
     if (goQ) goQ.addEventListener('click', function () {
       var inp = document.getElementById('q');
       if (inp) inp.blur();
-      rerenderGrid();
+      rerenderGrid(true);
     });
 
     wireChips();

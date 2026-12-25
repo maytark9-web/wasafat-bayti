@@ -19,7 +19,13 @@
       .replace(/ة/g, 'ه')
       .replace(/ؤ/g, 'و')
       .replace(/ئ/g, 'ي')
+      // أرقام عربية (٠١٢) وفارسية (۰۱۲) بتتكتب في البحث زي الأرقام الإنجليزي
+      .replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (d) {
+        var c = d.charCodeAt(0);
+        return String(c >= 0x06F0 ? c - 0x06F0 : c - 0x0660);
+      })
       .toLowerCase()
+      .replace(/\s+/g, ' ')
       .trim();
   }
 
@@ -375,8 +381,12 @@
 
   function matches(r, q) {
     if (!q) return true;
-    var hay = r.name + ' ' + r.cuisine + ' ' + r.ingredients.join(' ');
-    return norm(hay).indexOf(q) !== -1;
+    var hay = norm(r.name + ' ' + r.cuisine + ' ' + r.category + ' ' + r.ingredients.join(' '));
+    var parts = q.split(' ');
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i] && hay.indexOf(parts[i]) === -1) return false;
+    }
+    return true;
   }
 
   function visible() {
@@ -555,7 +565,7 @@
           '<p class="lead">وصفات من المطابخ الشامية والخليجية والعراقية والمصرية والمغاربية، مكتوبة بالتفصيل اللي بيفرق: المقادير، الخطوات، والوقت.</p>' +
           '<div class="search" role="search">' +
             '<span class="search-icon">' + I.search + '</span>' +
-            '<input id="q" type="search" inputmode="search" autocomplete="off" placeholder="دوّري باسم الوصفة أو المكوّن أو المطبخ…" ' +
+            '<input id="q" type="search" inputmode="search" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="دوّري باسم الوصفة أو المكوّن أو المطبخ…" ' +
               'aria-label="ابحثي في الوصفات" value="' + esc(state.q) + '">' +
             '<button class="clear-btn" type="button" id="clear-q" ' + (state.q ? '' : 'hidden') + ' aria-label="مسح البحث">' + I.close + '</button>' +
             '<button class="go" type="button" id="go-q">ابحثي</button>' +
@@ -574,7 +584,7 @@
         '<section class="section">' +
           '<div class="section-head">' +
             '<h2>' + esc(filterLabel()) + '</h2>' +
-            '<span class="result-count">' + ar(list.length) + ' وصفة</span>' +
+            '<span class="result-count" aria-live="polite">' + ar(list.length) + ' وصفة</span>' +
           '</div>' +
           grid +
         '</section>' +
@@ -737,7 +747,7 @@
     if (state.onlySaved) rerenderGrid();
   }
 
-  function rerenderGrid() {
+  function rerenderGrid(skipChips) {
     var host = document.getElementById('main');
     if (!host) return;
     var sec = host.querySelector('.section');
@@ -773,7 +783,7 @@
     }
     wireCards();
     wirePhotos();
-    syncChips();
+    if (!skipChips) syncChips();
   }
 
   function syncChips() {
@@ -892,24 +902,24 @@
         var c = document.getElementById('clear-q');
         if (c) { if (q.value) c.removeAttribute('hidden'); else c.setAttribute('hidden', ''); }
         clearTimeout(t);
-        t = setTimeout(rerenderGrid, 120);
+        t = setTimeout(function () { rerenderGrid(true); }, 120);
       });
       q.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { q.value = ''; state.q = ''; rerenderGrid(); }
+        if (e.key === 'Escape') { q.value = ''; state.q = ''; rerenderGrid(true); }
       });
     }
 
     var clearQ = document.getElementById('clear-q');
     if (clearQ) clearQ.addEventListener('click', function () {
       var inp = document.getElementById('q');
-      inp.value = ''; state.q = ''; clearQ.setAttribute('hidden', ''); rerenderGrid(); inp.focus();
+      inp.value = ''; state.q = ''; clearQ.setAttribute('hidden', ''); rerenderGrid(true); inp.focus();
     });
 
     var goQ = document.getElementById('go-q');
     if (goQ) goQ.addEventListener('click', function () {
       var inp = document.getElementById('q');
       if (inp) inp.blur();
-      rerenderGrid();
+      rerenderGrid(true);
     });
 
     wireChips();

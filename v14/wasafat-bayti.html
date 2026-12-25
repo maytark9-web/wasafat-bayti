@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>وصفات بيتي — الإصدار ١.٤</title>
 <style>
 :root { --ink:#251f21; --ink2:#585254; --hair:#eae9ea; --teal:#73a89a; --raised:#f4efec; }
@@ -18,7 +20,7 @@ nav { display:flex; gap:20px; border-bottom:1px solid var(--hair); margin-bottom
 nav a { padding:12px 0; color:var(--ink2); text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
 nav a[aria-current="page"] { color:var(--ink); box-shadow:inset 0 -1px 0 var(--ink); }
 .search { display:flex; align-items:center; gap:10px; height:50px; padding:0 14px; border:1px solid var(--hair); border-radius:14px; }
-.search input { flex:1; min-width:0; border:0; outline:none; font:inherit; font-size:15px; background:transparent; color:var(--ink); }
+.search input { flex:1; min-width:0; border:0; outline:none; font:inherit; font-size:16px; background:transparent; color:var(--ink); unicode-bidi:plaintext; text-align:start; }
 .search svg { width:18px; height:18px; color:var(--ink2); flex:0 0 auto; }
 .chiprow { display:flex; align-items:flex-start; gap:10px; margin-top:12px; }
 .chiplabel { flex:0 0 48px; padding-top:11px; font-size:12px; color:var(--ink2); }
@@ -119,7 +121,7 @@ footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--hair); fo
   document.getElementById('foot').textContent = 'إصدار مي ١.٤ · ' + D.dishes.length + ' وصفة · ' + D.dishes.filter(function (d) { return d.photo; }).length + ' صورة من ويكيميديا كومنز · ' + D.dishes.filter(function (d) { return !d.photo; }).length + ' برسم توضيحي · الوصفات مكتوبة ومش متجرّبة في مطبخ';
 
   function norm(s) {
-    return s.normalize('NFKC').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/\s+/g, ' ').trim();
+    return String(s == null ? '' : s).normalize('NFKC').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (d) { var c = d.charCodeAt(0); return String(c >= 0x06F0 ? c - 0x06F0 : c - 0x0660); }).replace(/\s+/g, ' ').trim();
   }
   function hue(seed) { var v = 0; for (var i = 0; i < seed.length; i++) v = (v * 31 + seed.charCodeAt(i)) % 360; return v; }
   function plate(seed) {
@@ -136,7 +138,7 @@ footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--hair); fo
       '<circle cx="72" cy="43" r="2.4" fill="hsl(' + ((h + 14) % 360) + ' 24% 80%)"/>' +
       '<circle cx="63" cy="38" r="1.8" fill="hsl(' + ((h + 200) % 360) + ' 20% 72%)"/></svg>';
   }
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   function chipRow(label, options, value) {
     var out = '<div class="chiprow"><span class="chiplabel">' + label + '</span><div class="chips">';
     for (var i = 0; i < options.length; i++) {
@@ -144,34 +146,52 @@ footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--hair); fo
     }
     return out + '</div></div>';
   }
+
+  /* فهرس بحث جاهز — بيتحسب مرة واحدة بدل كل حرف */
+  var HAY = {};
+  for (var h = 0; h < D.dishes.length; h++) {
+    var dd = D.dishes[h];
+    HAY[dd.id] = norm(dd.name + ' ' + dd.cuisine + ' ' + dd.group + ' ' + dd.category + ' ' + dd.ingredients.join(' '));
+  }
+
   function filtered() {
-    var needle = norm(state.q.trim());
+    var needle = norm(state.q);
+    var parts = needle ? needle.split(' ') : [];
     return D.dishes.filter(function (d) {
       if (state.group !== ALL && d.group !== state.group) return false;
       if (state.cuisine !== ALL && d.cuisine !== state.cuisine) return false;
       if (state.category !== ALL && d.category !== state.category) return false;
-      if (!needle) return true;
-      if (norm(d.name).indexOf(needle) !== -1) return true;
-      for (var i = 0; i < d.ingredients.length; i++) if (norm(d.ingredients[i]).indexOf(needle) !== -1) return true;
-      return false;
+      if (!parts.length) return true;
+      var hay = HAY[d.id] || '';
+      for (var i = 0; i < parts.length; i++) if (hay.indexOf(parts[i]) === -1) return false;
+      return true;
     }).sort(function (a, b) { return (a.photo ? 0 : 1) - (b.photo ? 0 : 1); });
   }
-  function home() {
+
+  function searchHTML() {
+    return '<div class="search" role="search">' +
+      '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+      '<input id="q" type="search" dir="auto" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="دوّر باسم الأكلة أو بمكوّن" aria-label="بحث" value="' + esc(state.q) + '">' +
+      '</div>';
+  }
+
+  function chipsHTML() {
+    return chipRow('المنطقة', [ALL].concat(D.groups), state.group) +
+      chipRow('المطبخ', [ALL].concat(D.cuisines), state.cuisine) +
+      chipRow('الوجبة', [ALL].concat(D.categories), state.category);
+  }
+
+  function resultsHTML() {
     var list = filtered();
     var isFiltered = state.q.trim() !== '' || state.group !== ALL || state.cuisine !== ALL || state.category !== ALL;
-    var h = '<div class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
-      '<input id="q" type="search" placeholder="دوّر باسم الأكلة أو بمكوّن" aria-label="بحث" value="' + esc(state.q) + '"></div>';
-    h += chipRow('المنطقة', [ALL].concat(D.groups), state.group);
-    h += chipRow('المطبخ', [ALL].concat(D.cuisines), state.cuisine);
-    h += chipRow('الوجبة', [ALL].concat(D.categories), state.category);
-    h += '<div class="countline"><span>' + (isFiltered ? list.length + ' من ' + D.dishes.length + ' وصفة' : D.dishes.length + ' وصفة') + '</span>' +
+    var h = '<div class="countline"><span aria-live="polite">' + (isFiltered ? list.length + ' من ' + D.dishes.length + ' وصفة' : D.dishes.length + ' وصفة') + '</span>' +
       (isFiltered ? '<button type="button" id="reset">مسح الفلاتر</button>' : '') + '</div>';
-    if (!list.length) { return h + '<p class="empty">مفيش نتيجة. جرّب اسم تاني أو دوّر بمكوّن زي «طماطم» أو «فراخ».</p>'; }
+    if (!list.length) return h + '<p class="empty">مفيش نتيجة. جرّب اسم تاني أو دوّر بمكوّن زي «طماطم» أو «فراخ».</p>';
     h += '<div class="grid">';
     for (var i = 0; i < Math.min(list.length, state.limit); i++) {
       var d = list[i];
       h += '<a class="card" href="#/recipe/' + encodeURIComponent(d.id) + '"><span class="thumb">' +
-        (d.photo ? '<img src="' + d.photo + '" alt="' + esc(d.name) + '" loading="lazy">' : plate(d.id)) +
+        (d.photo ? '<img src="' + esc(d.photo) + '" alt="' + esc(d.name) + '" loading="lazy">' : plate(d.id)) +
         '</span><span class="cardtext"><span class="name">' + esc(d.name) + '</span><span class="desc">' + esc(d.desc) + '</span>' +
         '<span class="meta">' + d.time + ' دقيقة · ' + d.servings + ' أشخاص</span></span></a>';
     }
@@ -179,12 +199,31 @@ footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--hair); fo
     if (list.length > state.limit) h += '<div class="more"><button type="button" id="more">عرض المزيد (' + (list.length - state.limit) + ' وصفة)</button></div>';
     return h;
   }
+
+  function home() {
+    return searchHTML() + '<div id="chips">' + chipsHTML() + '</div><div id="results">' + resultsHTML() + '</div>';
+  }
+
+  /* تحديث النتايج بس — مربع البحث بيفضل زي ما هو، فالمؤشر مكانه والنص مش بيتقلب */
+  function paintResults() {
+    var box = document.getElementById('results');
+    if (box) box.innerHTML = resultsHTML();
+  }
+  function paintChips() {
+    var btns = app.querySelectorAll('.chip');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var key = b.dataset.row === 'المنطقة' ? 'group' : (b.dataset.row === 'المطبخ' ? 'cuisine' : 'category');
+      if (b.dataset.val === state[key]) b.classList.add('on'); else b.classList.remove('on');
+    }
+  }
+
   function recipe(id) {
     var d = null;
     for (var i = 0; i < D.dishes.length; i++) if (D.dishes[i].id === id) { d = D.dishes[i]; break; }
     if (!d) return '<p class="empty">الوصفة دي مش موجودة. <a href="#/">ارجع لكل الوصفات</a>.</p>';
     var h = '<a class="back" href="#/"><span aria-hidden="true">→</span> كل الوصفات</a>';
-    h += '<div class="recipe-top"><div class="hero">' + (d.photo ? '<img src="' + d.photo + '" alt="' + esc(d.name) + '">' : plate(d.id)) + '</div>';
+    h += '<div class="recipe-top"><div class="hero">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="' + esc(d.name) + '">' : plate(d.id)) + '</div>';
     h += '<div><h1 class="dish">' + esc(d.name) + '</h1><p class="sub">' + esc(d.cuisine) + ' · ' + esc(d.group) + ' · ' + esc(d.category) + '</p>';
     h += '<dl class="facts"><div><dt>وقت التحضير</dt><dd>' + d.time + ' دقيقة</dd></div><div><dt>عدد الأشخاص</dt><dd>' + d.servings + '</dd></div><div><dt>مستوى الصعوبة</dt><dd>' + esc(d.difficulty) + '</dd></div></dl>' +
       '<div class="printbar"><button type="button" class="pbtn" data-print="' + esc(d.id) + '">حفظ PDF</button>' +
@@ -201,6 +240,7 @@ footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--hair); fo
       : '<p class="credit">رسم توضيحي للطبق، مفيش صورة متاحة على كومنز.</p>';
     return h;
   }
+
   function credits() {
     var list = D.dishes.filter(function (d) { return d.photo; });
     var h = '<h1 class="dish">حقوق الصور</h1><p>صور الأطباق كلها من ويكيميديا كومنز برخص حرة. تحت كل صورة اسم المصور والرخصة ورابط صفحتها على كومنز.</p>' +
@@ -212,12 +252,26 @@ footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--hair); fo
     }
     return h + '</ul>';
   }
+
   function route() {
     var hash = location.hash.replace(/^#/, '') || '/';
     var m = hash.match(/^\/recipe\/(.+)$/);
-    if (m) { app.innerHTML = recipe(decodeURIComponent(m[1])); setNav(''); }
-    else if (hash === '/credits') { app.innerHTML = credits(); setNav('credits'); }
-    else { app.innerHTML = home(); setNav('home'); }
+    if (m) {
+      var id = decodeURIComponent(m[1]);
+      app.innerHTML = recipe(id);
+      var r = null;
+      for (var i = 0; i < D.dishes.length; i++) if (D.dishes[i].id === id) { r = D.dishes[i]; break; }
+      document.title = (r ? r.name : 'الوصفة') + ' — وصفات بيتي';
+      setNav('');
+    } else if (hash === '/credits') {
+      app.innerHTML = credits();
+      document.title = 'حقوق الصور — وصفات بيتي';
+      setNav('credits');
+    } else {
+      app.innerHTML = home();
+      document.title = 'وصفات بيتي — الإصدار ١.٤';
+      setNav('home');
+    }
     window.scrollTo(0, 0);
   }
   function setNav(which) {
@@ -227,7 +281,7 @@ footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--hair); fo
 
   var SAFETY = 'الوصفات دي مكتوبة ومش متجرّبة في مطبخ. اطبخ الفراخ والبيض واللحم المفروم والمأكولات البحرية كويس، وتأكد إن الحرارة الداخلية كافية (75°م للفراخ واللحم المفروم).';
   function printHtml(d) {
-    var ph = d.photo ? '<img class="photo" src="' + new URL(d.photo, location.href).href + '" alt="' + esc(d.name) + '">' : '';
+    var ph = d.photo ? '<img class="photo" src="' + esc(new URL(d.photo, location.href).href) + '" alt="' + esc(d.name) + '">' : '';
     var ing = d.ingredients.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var st = d.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var credit = d.photo ? '<p class="credit">الصورة: ' + esc(d.credit) + ' · ' + esc(d.license) + ' · ' + esc(d.page) + '</p>' : '<p class="credit">رسم توضيحي للطبق، مفيش صورة متاحة على كومنز.</p>';
@@ -264,18 +318,28 @@ footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--hair); fo
     }
     window.print();
   }
+
+  /* كل الأحداث على #app مرة واحدة — العناصر جواها بتتغيّر باستمرار */
   app.addEventListener('click', function (e) {
     var t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.print) { printRecipe(t.dataset.print); return; }
-    if (t.dataset.row === 'المنطقة') { state.group = t.dataset.val; state.limit = PAGE; route(); }
-    else if (t.dataset.row === 'المطبخ') { state.cuisine = t.dataset.val; state.limit = PAGE; route(); }
-    else if (t.dataset.row === 'الوجبة') { state.category = t.dataset.val; state.limit = PAGE; route(); }
-    else if (t.id === 'more') { state.limit += PAGE; route(); }
-    else if (t.id === 'reset') { state.q = ''; state.group = ALL; state.cuisine = ALL; state.category = ALL; state.limit = PAGE; route(); }
+    if (t.dataset.row === 'المنطقة') { state.group = t.dataset.val; state.limit = PAGE; paintChips(); paintResults(); }
+    else if (t.dataset.row === 'المطبخ') { state.cuisine = t.dataset.val; state.limit = PAGE; paintChips(); paintResults(); }
+    else if (t.dataset.row === 'الوجبة') { state.category = t.dataset.val; state.limit = PAGE; paintChips(); paintResults(); }
+    else if (t.id === 'more') { state.limit += PAGE; paintResults(); }
+    else if (t.id === 'reset') { state.q = ''; state.group = ALL; state.cuisine = ALL; state.category = ALL; state.limit = PAGE; var qi = document.getElementById('q'); if (qi) qi.value = ''; paintChips(); paintResults(); }
   });
   app.addEventListener('input', function (e) {
-    if (e.target.id === 'q') { state.q = e.target.value; state.limit = PAGE; var v = state.q; route(); var el = document.getElementById('q'); if (el) { el.focus(); el.value = v; } }
+    if (e.target.id !== 'q') return;
+    state.q = e.target.value;
+    state.limit = PAGE;
+    paintResults();
+  });
+  app.addEventListener('keydown', function (e) {
+    if (e.target.id !== 'q') return;
+    if (e.key === 'Escape') { e.target.value = ''; state.q = ''; state.limit = PAGE; paintResults(); }
+    else if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
   });
   window.addEventListener('hashchange', route);
   route();

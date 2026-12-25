@@ -275,8 +275,12 @@ button { font: inherit; color: inherit; }
   background: transparent;
   padding: 12px 10px;
   font: inherit;
-  font-size: 15.5px;
+  /* 16px مش 15.5 — أقل من كده سفاري الآيفون بيعمل زوم لوحده لما تدوس في الخانة */
+  font-size: 16px;
   color: var(--ink);
+  /* النص بيتكتب في اتجاهه الطبيعي، عربي أو إنجليزي، من غير ما يتقلب */
+  unicode-bidi: plaintext;
+  text-align: start;
 }
 .search input::placeholder { color: #a4907e; }
 .search input:focus { outline: none; }
