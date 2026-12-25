@@ -322,10 +322,7 @@
           ? r.steps.filter(function (x) { return x != null && String(x).trim() !== ''; }).map(function (x) { return String(x).trim(); })
           : [],
         tip: String(r.tip == null ? '' : r.tip).trim(),
-        image: imgSrc(r.image),
-        imageCredit: String(r.imageCredit == null ? '' : r.imageCredit).trim(),
-        imageLicense: String(r.imageLicense == null ? '' : r.imageLicense).trim(),
-        imagePage: (typeof r.imagePage === 'string' && /^https?:\/\//i.test(r.imagePage.trim())) ? r.imagePage.trim() : ''
+        image: imgSrc(r.image)
       });
     }
     return out;
@@ -667,39 +664,6 @@
       '</main>';
   }
 
-  /* ---------- حقوق الصور ---------- */
-  function renderCredits() {
-    document.title = 'حقوق الصور — وصفات بيتي';
-    var rows = [], seen = {};
-    RECIPES.forEach(function (r) {
-      if (!r.image) return;
-      var key = r.imagePage || r.image;
-      if (seen[key]) return;
-      seen[key] = 1;
-      rows.push(r);
-    });
-
-    var list = rows.map(function (r) {
-      return '<li class="credit-row">' +
-        '<div class="credit-dish"><a href="#/r/' + encodeURIComponent(r.id) + '">' + esc(r.name) + '</a></div>' +
-        '<div class="credit-meta">' +
-          '<span class="credit-author">' + esc(r.imageCredit || 'غير معروف') + '</span>' +
-          (r.imageLicense ? '<span class="lic">' + esc(r.imageLicense) + '</span>' : '') +
-        '</div>' +
-        (r.imagePage ? '<a class="credit-src" href="' + esc(r.imagePage) + '" target="_blank" rel="noopener">المصدر</a>' : '') +
-      '</li>';
-    }).join('');
-
-    return '' +
-      '<main class="wrap credits-view" id="main">' +
-        '<div class="back-row"><a class="back-btn" href="#/">' + I.back + 'كل الوصفات</a></div>' +
-        '<h1 class="page-title">حقوق الصور</h1>' +
-        '<p class="page-sub">' + ar(rows.length) + ' صورة في الموقع، كلها من ويكيميديا كومنز برخص حرة (CC أو ملك عام). اسم المصور والرخصة ورابط المصدر لكل صورة تحت.</p>' +
-        '<ul class="credit-list">' + list + '</ul>' +
-        '<p class="page-note">لو صورة مش ظاهرة (مثلاً من غير إنترنت)، الموقع بيعرض رسمة بدالها. والوصفات اللي ملهاش صورة بتتعرض بالرسمة على طول.</p>' +
-      '</main>';
-  }
-
   /* ---------- تنبيه ---------- */
   var toastEl, toastTimer;
   function toast(msg) {
@@ -804,7 +768,6 @@
   function parseHash() {
     var h = (location.hash || '').replace(/^#\/?/, '');
     if (h.indexOf('r/') === 0) return { view: 'recipe', id: decodeURIComponent(h.slice(2)) };
-    if (h.indexOf('credits') === 0) return { view: 'credits' };
     return { view: 'home' };
   }
 
@@ -816,9 +779,7 @@
   function render() {
     var route = parseHash();
     if (!dataLoaded && !RECIPES.length) { app.innerHTML = loadingHTML(); return; }
-    if (route.view === 'credits') {
-      app.innerHTML = renderCredits();
-    } else if (route.view === 'recipe') {
+    if (route.view === 'recipe') {
       var r = findRecipe(route.id);
       if (!r) { location.hash = '#/'; return; }
       app.innerHTML = renderRecipe(r);
