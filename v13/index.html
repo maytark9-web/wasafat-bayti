@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c1502e">
+<meta name="description" content="وصفات بيتي: أكل بيتي من المطابخ الشامية والخليجية والعراقية والمصرية والمغاربية، بمقادير واضحة وخطوات مرقّمة.">
+<title>وصفات بيتي — أكل بيتي من كل مطبخ</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c1502e'/%3E%3Cpath d='M7 15h18a9 9 0 0 1-9 9 9 9 0 0 1-9-9z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#/" id="logo" aria-label="وصفات بيتي — الصفحة الرئيسية">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11h18a9 9 0 0 1-9 9 9 9 0 0 1-9-9z"/>
+          <path d="M8 7.5c0-1.4 1.8-1.8 1.8-3.2"/>
+          <path d="M13 7.5c0-1.4 1.8-1.8 1.8-3.2"/>
+        </svg>
+      </span>
+      <span>وصفات بيتي<small>مطبخ البيت العربي</small></span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" id="saved-top" aria-label="الوصفات المحفوظة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20s-7.4-4.5-7.4-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 3C19.4 15.5 12 20 12 20z"/>
+        </svg>
+        <span class="label">المحفوظات</span>
+        <span class="count" id="saved-count" hidden>٠</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice" id="data-notice" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1"/></svg>
+    <span id="data-notice-text"></span>
+  </div>
+</div>
+
+<div id="app"></div>
+
+<noscript>
+  <div class="wrap" style="padding:40px 18px 60px">
+    <h1 style="font-size:22px;margin:0 0 8px">وصفات بيتي</h1>
+    <p style="color:#5f4a39;margin:0">الصفحة محتاجة JavaScript عشان تعرض الوصفات. فعّليه في المتصفح وجرّبي تاني.</p>
+  </div>
+</noscript>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="logo" href="#/" aria-label="وصفات بيتي">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11h18a9 9 0 0 1-9 9 9 9 0 0 1-9-9z"/>
+          <path d="M8 7.5c0-1.4 1.8-1.8 1.8-3.2"/>
+        </svg>
+      </span>
+      <span>وصفات بيتي</span>
+    </a>
+    <div>
+      <p>وصفات مكتوبة من مطبخ البيت، والوصفات المحفوظة بتتخزن على جهازك.</p>
+      <p class="credits">الصور من ويكيميديا كومنز برخص حرة. <a href="#/credits">حقوق الصور</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
