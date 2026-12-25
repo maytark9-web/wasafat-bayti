@@ -36,14 +36,17 @@
   .cards{display:grid;gap:16px}
   @media(min-width:760px){ .cards{grid-template-columns:1fr 1fr;gap:20px} }
 
-  a.card{
-    display:block;text-decoration:none;color:inherit;
+  .card{
+    position:relative;display:flex;flex-direction:column;
     background:#131313;border:1px solid var(--line);
     border-radius:16px;padding:26px 24px 24px;
     transition:border-color .18s ease,transform .18s ease,background .18s ease;
   }
-  a.card:hover,a.card:focus-visible{border-color:var(--red);background:#171717;transform:translateY(-2px)}
-  a.card:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .card:hover,.card:focus-within{border-color:var(--red);background:#171717;transform:translateY(-2px)}
+  .card-link{text-decoration:none;color:inherit}
+  .card-link::after{content:"";position:absolute;inset:0;border-radius:16px}
+  .card-link:focus-visible{outline:none}
+  .card-link:focus-visible::after{outline:2px solid var(--red);outline-offset:3px}
 
   .ver{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
   .ver b{font-size:26px;font-weight:700;letter-spacing:-.01em}
@@ -54,11 +57,11 @@
   .facts li{display:flex;gap:8px;padding:2px 0}
   .facts li::before{content:"";flex:0 0 auto;width:6px;height:6px;margin-top:10px;border-radius:50%;background:var(--red)}
 
-  .go{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--red);font-weight:600}
+  .go{display:inline-flex;margin-top:auto;align-items:center;gap:8px;font-size:14px;color:var(--red);font-weight:600}
   .go svg{width:16px;height:16px}
 
   .extra{margin:16px 0 0;font-size:13px;color:var(--muted)}
-  .extra a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+  .extra a{color:var(--paper);text-decoration:underline;text-underline-offset:3px;position:relative;z-index:1}
 
   footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
   footer p{margin:0 0 4px}
@@ -73,8 +76,8 @@
 
   <div class="cards">
 
-    <a class="card" href="v13/">
-      <div class="ver"><b>الإصدار ١.٣</b><span>١٠:٥٤ ص · ٢٥ ديسمبر</span></div>
+    <div class="card">
+      <div class="ver"><b><a class="card-link" href="v13/">الإصدار ١.٣</a></b><span>الأول</span></div>
       <ul class="facts">
         <li>١٦٩ وصفة من ٦ مطابخ</li>
         <li>بحث بالمكوّن و٧ أقسام</li>
@@ -85,10 +88,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
       </span>
       <p class="extra">ومعاها نسخة كاملة في ملف واحد: <a href="v13/wasafat-bayti.html">wasafat-bayti.html</a></p>
-    </a>
+    </div>
 
-    <a class="card" href="v14/">
-      <div class="ver"><b>الإصدار ١.٤</b><span class="now">النسخة النهائية</span></div>
+    <div class="card">
+      <div class="ver"><b><a class="card-link" href="v14/">الإصدار ١.٤</a></b><span class="now">النسخة النهائية</span></div>
       <ul class="facts">
         <li>١٥٠٠ وصفة من ١٢٨ مطبخ</li>
         <li>١٢٢٥ وصفة بصورة</li>
@@ -98,7 +101,7 @@
       <span class="go">افتح الإصدار ١.٤
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
       </span>
-    </a>
+    </div>
 
   </div>
 
