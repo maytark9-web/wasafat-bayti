@@ -119,7 +119,7 @@ footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--hair); fo
   var state = { q: '', group: ALL, cuisine: ALL, category: ALL, limit: PAGE };
   var app = document.getElementById('app');
   document.getElementById('fact').textContent = D.dishes.length + ' وصفة من ' + Object.keys(D.dishes.reduce(function (m, d) { m[d.cuisine] = 1; return m; }, {})).length + ' مطبخ';
-  document.getElementById('foot').textContent = 'إصدار مي ١.٤ · ' + D.dishes.length + ' وصفة · ' + D.dishes.filter(function (d) { return d.photo; }).length + ' صورة من ويكيميديا كومنز · ' + D.dishes.filter(function (d) { return !d.photo; }).length + ' برسم توضيحي · الوصفات مكتوبة ومش متجرّبة في مطبخ';
+  document.getElementById('foot').textContent = 'إصدار مي ١.٤ · ' + D.dishes.length + ' وصفة · ' + D.dishes.filter(function (d) { return d.photo; }).length + ' صورة للطبق · ' + D.dishes.filter(function (d) { return !d.photo; }).length + ' برسم توضيحي · الوصفات مكتوبة ومش متجرّبة في مطبخ';
 
   function norm(s) {
     return String(s == null ? '' : s).normalize('NFKC').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (d) { var c = d.charCodeAt(0); return String(c >= 0x06F0 ? c - 0x06F0 : c - 0x0660); }).replace(/\s+/g, ' ').trim();
