@@ -322,7 +322,8 @@
           ? r.steps.filter(function (x) { return x != null && String(x).trim() !== ''; }).map(function (x) { return String(x).trim(); })
           : [],
         tip: String(r.tip == null ? '' : r.tip).trim(),
-        image: imgSrc(r.image)
+        image: imgSrc(r.image),
+        ai: !!r.ai
       });
     }
     return out;
