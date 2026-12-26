@@ -634,6 +634,7 @@
             (r.difficulty ? '<div class="fact"><span class="fi">' + I.chef + '</span><div><b>' + esc(r.difficulty) + '</b><span>مستوى الصعوبة</span></div></div>' : '') +
             (r.ingredients.length ? '<div class="fact"><span class="fi">' + I.bowl + '</span><div><b>' + ar(r.ingredients.length) + ' مكوّن</b><span>في الوصفة</span></div></div>' : '') +
           '</div>' +
+          (r.ai ? '<p class="note">صورة توضيحية مولّدة بالذكاء الاصطناعي، مش صورة حقيقية للطبق.</p>' : '') +
           '<div class="action-row">' +
             '<button class="btn ' + (on ? 'saved' : '') + '" type="button" id="save-btn" data-save="' + esc(r.id) + '" aria-pressed="' + on + '">' +
               (on ? I.heartFill : I.heart) + '<span>' + (on ? 'محفوظة' : 'احفظي الوصفة') + '</span></button>' +
