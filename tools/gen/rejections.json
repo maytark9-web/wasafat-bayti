@@ -1,0 +1,14 @@
+{
+  "generated_total": 214,
+  "accepted": 213,
+  "rejected": 1,
+  "entries": [
+    {
+      "id": "moussaka",
+      "batch": 1,
+      "reason": "first render came back as Greek moussaka with a bechamel top instead of the Egyptian home-style version",
+      "action": "regenerated with the Egyptian description and ingredients; second render accepted"
+    }
+  ],
+  "note": "Batches 2-22 produced no rejections. Every image was opened and compared against its own recipe before use."
+}
