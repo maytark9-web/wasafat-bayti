@@ -1,98 +1,98 @@
 [
  {
-  "id": "warak-enab-zeit",
-  "name": "ورق عنب بالزيت",
-  "prompt": "Professional food photography of Warak Enab Zeit, a traditional Levantine dish, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "bagilla",
-  "name": "باجلا",
-  "prompt": "Professional food photography of Bagilla, a traditional Gulf breakfast or supper dish, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "nakhi",
-  "name": "نخي",
-  "prompt": "Professional food photography of Nakhi, a traditional Gulf breakfast or supper dish, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "zurbian-mea",
-  "name": "زربيان",
-  "prompt": "Professional food photography of Zurbian Mea, a traditional Gulf main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "saleeg-mea",
-  "name": "سليق",
-  "prompt": "Professional food photography of Saleeg Mea, a traditional Gulf main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "mbashour",
-  "name": "مبشور",
-  "prompt": "Professional food photography of Mbashour, a traditional Gulf main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "mathloutha",
-  "name": "مثلوثة",
-  "prompt": "Professional food photography of Mathloutha, a traditional Gulf main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "mudhghout",
-  "name": "مضغوط دجاج",
-  "prompt": "Professional food photography of Mudhghout, a traditional Gulf main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "muqalqal",
-  "name": "مقلقل",
-  "prompt": "Professional food photography of Muqalqal, a traditional Gulf main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "mashkak",
-  "name": "مشكاك",
-  "prompt": "Professional food photography of Mashkak, a traditional Gulf grilled dish, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
   "id": "qurs-aqili",
   "name": "قرص عقيلي",
   "prompt": "Professional food photography of Qurs Aqili, a traditional Gulf bread or pastry, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
   "in_v13": false
  },
  {
-  "id": "lahoh",
-  "name": "لحوح",
-  "prompt": "Professional food photography of Lahoh, a traditional Gulf bread or pastry, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "id": "khabeesa",
+  "name": "خبيصة",
+  "prompt": "Professional food photography of Khabeesa, a traditional Gulf sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
   "in_v13": false
  },
  {
-  "id": "fish-kabsa",
-  "name": "كبسة سمك",
-  "prompt": "Professional food photography of Fish Kabsa, a traditional Gulf seafood dish, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "id": "sago",
+  "name": "ساقو",
+  "prompt": "Professional food photography of Sago, a traditional Gulf sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
   "in_v13": false
  },
  {
-  "id": "bint-al-sahn",
-  "name": "بنت الصحن",
-  "prompt": "Professional food photography of Bint Al Sahn, a traditional Gulf sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "id": "asida",
+  "name": "عصيدة",
+  "prompt": "Professional food photography of Asida, a traditional Gulf sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
   "in_v13": false
  },
  {
-  "id": "hala",
-  "name": "حلا",
-  "prompt": "Professional food photography of Hala, a traditional Gulf sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "id": "luqaimat",
+  "name": "لقيمات",
+  "prompt": "Professional food photography of Luqaimat, a traditional Gulf sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
   "in_v13": false
  },
  {
-  "id": "omani-halwa",
-  "name": "حلوى عمانية",
-  "prompt": "Professional food photography of Omani Halwa, a traditional Gulf sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "id": "dibyaza",
+  "name": "دبيازة",
+  "prompt": "Professional food photography of Dibyaza, a traditional Gulf drink, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "karak-tea",
+  "name": "شاي كرك",
+  "prompt": "Professional food photography of Karak Tea, a traditional Gulf drink, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "arabic-coffee",
+  "name": "قهوة عربية",
+  "prompt": "Professional food photography of Arabic Coffee, a traditional Gulf drink, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "shafout",
+  "name": "شفوت",
+  "prompt": "Professional food photography of Shafout, a traditional Gulf dish, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "qeemar",
+  "name": "قيمر بالعسل",
+  "prompt": "Professional food photography of Qeemar, a traditional Iraqi breakfast or supper dish, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "iraqi-lentil-soup",
+  "name": "شوربة عدس عراقية",
+  "prompt": "Professional food photography of Iraqi Lentil Soup, a traditional Iraqi main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "kubba-soup",
+  "name": "شوربة كبة",
+  "prompt": "Professional food photography of Kubba Soup, a traditional Iraqi main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "qima",
+  "name": "قيمة",
+  "prompt": "Professional food photography of Qima, a traditional Iraqi main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "marqat-bamia",
+  "name": "مرقة بامية",
+  "prompt": "Professional food photography of Marqat Bamia, a traditional Iraqi main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "iraqi-kebab",
+  "name": "كباب عراقي",
+  "prompt": "Professional food photography of Iraqi Kebab, a traditional Iraqi grilled dish, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "zarda",
+  "name": "زردة",
+  "prompt": "Professional food photography of Zarda, a traditional Iraqi sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
   "in_v13": false
  }
 ]
