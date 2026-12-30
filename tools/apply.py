@@ -56,5 +56,5 @@ for did,src in approved.items():
     conv(src, ROOT+'/v13/images/%s.jpg'%did, 'jpeg')
     by13[did]['image']='images/%s.jpg'%did; by13[did]['ai']=True; m+=1
 json.dump(rec, open(p,'w'), ensure_ascii=False, separators=(',',':'))
-subprocess.run(['python3','/workspace/imgwork/rebuild_standalone.py'],check=True)
+subprocess.run(['python3',os.path.join(HERE,'rebuild_standalone.py')],check=True)
 print('applied v14',n,'v13',m)
