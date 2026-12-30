@@ -1,5 +1,6 @@
 import json
-ROOT='/workspace/wasafat-bayti'
+import os
+ROOT=os.environ.get('SITE_ROOT','/workspace/wasafat-bayti')
 rec=json.load(open(ROOT+'/v13/recipes.json'))
 app=open(ROOT+'/v13/app.js',encoding='utf-8').read()
 p=ROOT+'/v13/wasafat-bayti.html'

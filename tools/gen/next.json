@@ -70,5 +70,29 @@
   "name": "لحوح",
   "prompt": "Professional food photography of Lahoh, a traditional Gulf bread or pastry, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
   "in_v13": false
+ },
+ {
+  "id": "fish-kabsa",
+  "name": "كبسة سمك",
+  "prompt": "Professional food photography of Fish Kabsa, a traditional Gulf seafood dish, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "bint-al-sahn",
+  "name": "بنت الصحن",
+  "prompt": "Professional food photography of Bint Al Sahn, a traditional Gulf sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "hala",
+  "name": "حلا",
+  "prompt": "Professional food photography of Hala, a traditional Gulf sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "omani-halwa",
+  "name": "حلوى عمانية",
+  "prompt": "Professional food photography of Omani Halwa, a traditional Gulf sweet dessert, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
  }
 ]
