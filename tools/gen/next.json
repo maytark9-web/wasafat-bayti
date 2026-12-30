@@ -6,93 +6,93 @@
   "in_v13": false
  },
  {
-  "id": "green-curry",
-  "name": "الكاري الأخضر",
-  "prompt": "Professional food photography of Green Curry, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "cazuela",
-  "name": "الكازويلا",
-  "prompt": "Professional food photography of Cazuela, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "kalua-pork",
-  "name": "الكالوا بورك",
-  "prompt": "Professional food photography of Kalua Pork, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "completo",
-  "name": "الكومبلتو",
-  "prompt": "Professional food photography of Completo, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "locro",
-  "name": "اللوكرو",
-  "prompt": "Professional food photography of Locro, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "lomo-saltado",
-  "name": "اللومو سالتادو",
-  "prompt": "Professional food photography of Lomo Saltado, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "lechon-asado",
-  "name": "الليتشون أسادو",
-  "prompt": "Professional food photography of Lechon Asado, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "lechona",
-  "name": "الليتشونا",
-  "prompt": "Professional food photography of Lechona, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "mofongo",
-  "name": "الموفونجو",
-  "prompt": "Professional food photography of Mofongo, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "moqueca",
-  "name": "الموكيكا",
-  "prompt": "Professional food photography of Moqueca, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "milanesa",
-  "name": "الميلانيزا",
-  "prompt": "Professional food photography of Milanesa, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "hallaca",
-  "name": "الهالاكا",
-  "prompt": "Professional food photography of Hallaca, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "hangi",
-  "name": "الهانجي",
-  "prompt": "Professional food photography of Hangi, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "hornado",
-  "name": "الهورنادو",
-  "prompt": "Professional food photography of Hornado, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
   "id": "llapingachos",
   "name": "اليابينغاتشوس",
   "prompt": "Professional food photography of Llapingachos, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "chicken-paprikash",
+  "name": "بابريكاش بالفراخ",
+  "prompt": "Professional food photography of Chicken Paprikash, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "pad-thai",
+  "name": "باد تاي",
+  "prompt": "Professional food photography of Pad Thai, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "pad-see-ew",
+  "name": "باد سي إيو",
+  "prompt": "Professional food photography of Pad See Ew, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "eggplant-garlic-sauce",
+  "name": "باذنجان بصلصة الثوم",
+  "prompt": "Professional food photography of Eggplant Garlic Sauce, a traditional Chinese main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "parmigiana",
+  "name": "بارميجانا بالباذنجان",
+  "prompt": "Professional food photography of Parmigiana, a traditional Italian main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "latvian-grey-peas",
+  "name": "بازلاء رمادية باللحم المقدد",
+  "prompt": "Professional food photography of Latvian Grey Peas, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "peas-n-rice-bahamian",
+  "name": "بازلاء وأرز باهامي",
+  "prompt": "Professional food photography of Peas N Rice Bahamian, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "bazin-mea",
+  "name": "بازين",
+  "prompt": "Professional food photography of Bazin Mea, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "pasta-alla-norma",
+  "name": "باستا ألا نورما",
+  "prompt": "Professional food photography of Pasta Alla Norma, a traditional Italian main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "pasta-al-pesto",
+  "name": "باستا بالبيستو",
+  "prompt": "Professional food photography of Pasta Al Pesto, a traditional Italian main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "pasta-puttanesca",
+  "name": "باستا بوتانيسكا",
+  "prompt": "Professional food photography of Pasta Puttanesca, a traditional Italian main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "pastitsio",
+  "name": "باستيتسيو",
+  "prompt": "Professional food photography of Pastitsio, a traditional Greek main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "pastel-de-choclo",
+  "name": "باستيل دي تشوكلو",
+  "prompt": "Professional food photography of Pastel De Choclo, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "pasteles",
+  "name": "باستيليس",
+  "prompt": "Professional food photography of Pasteles, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
   "in_v13": false
  }
 ]
