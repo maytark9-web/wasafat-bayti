@@ -1,16 +1,12 @@
 {
- "green-curry": "/downloads/green-curry.png",
- "cazuela": "/downloads/cazuela.png",
- "kalua-pork": "/downloads/kalua-pork.png",
- "completo": "/downloads/completo.png",
- "locro": "/downloads/locro.png",
- "lomo-saltado": "/downloads/lomo-saltado.png",
- "lechon-asado": "/downloads/lechon-asado.png",
- "lechona": "/downloads/lechona.png",
- "mofongo": "/downloads/mofongo.png",
- "moqueca": "/downloads/moqueca.png",
- "milanesa": "/downloads/milanesa.png",
- "hallaca": "/downloads/hallaca.png",
- "hangi": "/downloads/hangi.png",
- "hornado": "/downloads/hornado.png"
+ "llapingachos": "/downloads/llapingachos.png",
+ "chicken-paprikash": "/downloads/chicken-paprikash.png",
+ "pad-thai": "/downloads/pad-thai.png",
+ "pad-see-ew": "/downloads/pad-see-ew.png",
+ "eggplant-garlic-sauce": "/downloads/eggplant-garlic-sauce.png",
+ "parmigiana": "/downloads/parmigiana.png",
+ "latvian-grey-peas": "/downloads/latvian-grey-peas.png",
+ "peas-n-rice-bahamian": "/downloads/peas-n-rice-bahamian.png",
+ "bazin-mea": "/downloads/bazin-mea.png",
+ "pasta-alla-norma": "/downloads/pasta-alla-norma.png"
 }
