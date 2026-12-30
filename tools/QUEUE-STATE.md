@@ -1,14 +1,19 @@
 # Queue state for the photo expansion (v1.4)
 
-Last updated: Wednesday, December 30, 2026, 2:00 PM EET.
+Last updated: Thursday, December 31, 2026, 12:13 AM EET.
 
 ## Where it stands
-- 576 of 1500 dishes have a photo (422 of them AI-generated). Live: https://maytark9-web.github.io/wasafat-bayti/v14/
-- 924 dishes still have no photo.
-- Last batches pushed: batch 35 `04af160` (562), batch 36 `ad149d3` (576), cuisine-prompt fix `3992fda`.
+- 586 of 1500 dishes have a photo (432 of them AI-generated). Live: https://maytark9-web.github.io/wasafat-bayti/v14/
+- 914 dishes still have no photo.
+- Last batches pushed: batch 35 `04af160` (562), batch 36 `ad149d3` (576), cuisine-prompt fix `3992fda`, batch 37 `9b86cc4` (586).
 
 ## The limit that sets the pace
-Image generation is capped at 210 images per day per account, resetting at the user's local midnight (Africa/Cairo). The day's allowance is spent as of 1:48 PM Dec 30. 924 remaining at 210/day is roughly 4.5 more days of generation.
+Image generation is capped per day per account, resetting at the user's local midnight (Africa/Cairo). The size of that allowance changed between Dec 30 and Dec 31:
+
+- Dec 30: 210 images, spent by 1:48 PM.
+- Dec 31: 10 images. The API refused the sixth-plus request of the first batch of the day with "daily image limit reached (10 per day)".
+
+At 10 per day, the 914 remaining dishes need about 91 more days of generation. Worth confirming with the user whether 10/day is the account's real tier now, or something that can be raised, before planning against it.
 
 ## How to resume
 1. `cd tools && SITE_ROOT=/workspace/wb python3 gennext.py 16` - writes `gen/next.json` and `gen/prompts/<id>.txt` from `gen/priority.json` minus dishes that already have a photo.
@@ -25,6 +30,9 @@ Deploy token: read `/home/sandbox/.vault/github-deploy-token-78c715/{username,pa
 - The 16 genuine public-domain photos that came with v1.3 must not be touched.
 - Test end to end at phone width before calling anything done.
 - Keep a restorable copy before design changes.
+
+## Queued but refused by the cap on Dec 31
+pasta-al-pesto, pasta-puttanesca, pastitsio, pastel-de-choclo, pasteles - prepared and prompted, nothing generated, they come back first in the next gennext run.
 
 ## Held back
 - `qurs-aqili` is not to be generated or altered until the user decides: its recipe text describes a bread while the dish is a Kuwaiti sweet cake.
