@@ -6,66 +6,6 @@
   "in_v13": false
  },
  {
-  "id": "llapingachos",
-  "name": "اليابينغاتشوس",
-  "prompt": "Professional food photography of Llapingachos, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "chicken-paprikash",
-  "name": "بابريكاش بالفراخ",
-  "prompt": "Professional food photography of Chicken Paprikash, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "pad-thai",
-  "name": "باد تاي",
-  "prompt": "Professional food photography of Pad Thai, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "pad-see-ew",
-  "name": "باد سي إيو",
-  "prompt": "Professional food photography of Pad See Ew, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "eggplant-garlic-sauce",
-  "name": "باذنجان بصلصة الثوم",
-  "prompt": "Professional food photography of Eggplant Garlic Sauce, a traditional Chinese main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "parmigiana",
-  "name": "بارميجانا بالباذنجان",
-  "prompt": "Professional food photography of Parmigiana, a traditional Italian main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "latvian-grey-peas",
-  "name": "بازلاء رمادية باللحم المقدد",
-  "prompt": "Professional food photography of Latvian Grey Peas, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "peas-n-rice-bahamian",
-  "name": "بازلاء وأرز باهامي",
-  "prompt": "Professional food photography of Peas N Rice Bahamian, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "bazin-mea",
-  "name": "بازين",
-  "prompt": "Professional food photography of Bazin Mea, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
-  "id": "pasta-alla-norma",
-  "name": "باستا ألا نورما",
-  "prompt": "Professional food photography of Pasta Alla Norma, a traditional Italian main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
-  "in_v13": false
- },
- {
   "id": "pasta-al-pesto",
   "name": "باستا بالبيستو",
   "prompt": "Professional food photography of Pasta Al Pesto, a traditional Italian main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
@@ -93,6 +33,42 @@
   "id": "pasteles",
   "name": "باستيليس",
   "prompt": "Professional food photography of Pasteles, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "pasticada",
+  "name": "باشتيكادا",
+  "prompt": "Professional food photography of Pasticada, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "baghali-polo",
+  "name": "باقالي بولو",
+  "prompt": "Professional food photography of Baghali Polo, a traditional Persian main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "bak-kut-teh",
+  "name": "باك كوت تيه",
+  "prompt": "Professional food photography of Bak Kut Teh, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "bakso",
+  "name": "باكسو",
+  "prompt": "Professional food photography of Bakso, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "banh-chung",
+  "name": "بان تشونغ",
+  "prompt": "Professional food photography of Banh Chung, a traditional Arab main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
+  "in_v13": false
+ },
+ {
+  "id": "bangers-and-mash",
+  "name": "بانجرز آند ماش",
+  "prompt": "Professional food photography of Bangers And Mash, a traditional British main course, served on a simple ceramic plate, natural side daylight, shallow depth of field, warm home-kitchen mood, appetizing and realistic, no text, no watermark, no people, no hands.",
   "in_v13": false
  }
 ]
